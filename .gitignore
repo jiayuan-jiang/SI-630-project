@@ -4,8 +4,6 @@ write-up/
 # Model checkpoints and outputs
 checkpoints/
 
-# Data
-data/
 
 # Python
 __pycache__/
