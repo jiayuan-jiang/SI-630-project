@@ -28,11 +28,12 @@ WA_CSV     = "./data/wa_tweets.csv"
 MODEL_NAME = "microsoft/deberta-v3-base"
 CKPT_DIR   = "./checkpoints"
 REPORT_DIR = "./reports"
-MAX_LEN    = 128
-BATCH_SIZE = 16
-EPOCHS     = 4
-LR         = 2e-5
-SEED       = 42
+MAX_LEN       = 256
+BATCH_SIZE    = 32
+EPOCHS        = 8
+LR            = 1e-5
+SEED          = 42
+EARLY_STOP    = 3   # patience
 
 os.makedirs(REPORT_DIR, exist_ok=True)
 os.makedirs(CKPT_DIR,   exist_ok=True)
@@ -61,11 +62,11 @@ df = df.rename(columns={"outage": "label"})
 df["label"] = df["label"].astype(int)
 log.info(f"Raw samples: {len(df)}  distribution: {df['label'].value_counts().to_dict()}")
 
-# 6000 per class; 4000 train / 2000 test
-outage_df    = df[df["label"] == 1].sample(n=6000, random_state=SEED)
-no_outage_df = df[df["label"] == 0].sample(n=6000, random_state=SEED)
-train_out, test_out = train_test_split(outage_df,    test_size=2000, random_state=SEED)
-train_no,  test_no  = train_test_split(no_outage_df, test_size=2000, random_state=SEED)
+# 15000 per class; 10000 train / 5000 test
+outage_df    = df[df["label"] == 1].sample(n=15000, random_state=SEED)
+no_outage_df = df[df["label"] == 0].sample(n=15000, random_state=SEED)
+train_out, test_out = train_test_split(outage_df,    test_size=5000, random_state=SEED)
+train_no,  test_no  = train_test_split(no_outage_df, test_size=5000, random_state=SEED)
 train_df = pd.concat([train_out, train_no]).sample(frac=1, random_state=SEED).reset_index(drop=True)
 test_df  = pd.concat([test_out,  test_no]).sample(frac=1, random_state=SEED).reset_index(drop=True)
 log.info(f"Train: {len(train_df)}  Test: {len(test_df)}")
@@ -103,19 +104,45 @@ model = AutoModelForSequenceClassification.from_pretrained(
     MODEL_NAME, num_labels=2, torch_dtype=torch.float32,
 ).to(device)
 
-optimizer   = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.01)
+optimizer   = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.1)
 total_steps = len(train_loader) * EPOCHS
 scheduler   = get_linear_schedule_with_warmup(
-    optimizer, num_warmup_steps=200, num_training_steps=total_steps,
+    optimizer, num_warmup_steps=500, num_training_steps=total_steps,
 )
 # fp32 throughout — mixed precision causes numerical instability with DeBERTa-v3
-criterion = torch.nn.CrossEntropyLoss()
+criterion = torch.nn.CrossEntropyLoss(label_smoothing=0.1)
+
+# ─────────────────────────────────────────
+# FGM adversarial training
+# ─────────────────────────────────────────
+class FGM:
+    def __init__(self, model, epsilon=0.5):
+        self.model   = model
+        self.epsilon = epsilon
+        self.backup  = {}
+
+    def attack(self, emb_name="embeddings"):
+        for name, param in self.model.named_parameters():
+            if param.requires_grad and emb_name in name and param.grad is not None:
+                self.backup[name] = param.data.clone()
+                norm = torch.norm(param.grad)
+                if norm != 0:
+                    param.data.add_(self.epsilon * param.grad / norm)
+
+    def restore(self, emb_name="embeddings"):
+        for name, param in self.model.named_parameters():
+            if param.requires_grad and emb_name in name and name in self.backup:
+                param.data = self.backup[name]
+        self.backup = {}
+
+fgm = FGM(model)
 
 # ─────────────────────────────────────────
 # Training loop
 # ─────────────────────────────────────────
-epoch_logs = []
-best_f1    = 0.0
+epoch_logs    = []
+best_f1       = 0.0
+no_improve    = 0
 
 for epoch in range(1, EPOCHS + 1):
     model.train()
@@ -128,6 +155,12 @@ for epoch in range(1, EPOCHS + 1):
         outputs = model(input_ids=input_ids, attention_mask=attention_mask)
         loss    = criterion(outputs.logits, labels)
         loss.backward()
+        # FGM: adversarial step
+        fgm.attack()
+        outputs_adv = model(input_ids=input_ids, attention_mask=attention_mask)
+        loss_adv    = criterion(outputs_adv.logits, labels)
+        loss_adv.backward()
+        fgm.restore()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
         scheduler.step()
@@ -173,10 +206,17 @@ for epoch in range(1, EPOCHS + 1):
     log.info(f"Epoch {epoch} eval: {result}")
 
     if f1_macro > best_f1:
-        best_f1 = f1_macro
+        best_f1    = f1_macro
+        no_improve = 0
         model.save_pretrained(CKPT_DIR + "/best")
         tokenizer.save_pretrained(CKPT_DIR + "/best")
         log.info(f"  -> best model saved (f1_macro={best_f1:.4f})")
+    else:
+        no_improve += 1
+        log.info(f"  -> no improvement ({no_improve}/{EARLY_STOP})")
+        if no_improve >= EARLY_STOP:
+            log.info("Early stopping triggered.")
+            break
 
 log.info("Training complete")
 
