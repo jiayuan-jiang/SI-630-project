@@ -1,0 +1,18 @@
+# Write-up
+write-up/
+
+# Model checkpoints and outputs
+checkpoints/
+reports/
+
+# Data
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# OS
+.DS_Store
