@@ -1,0 +1,95 @@
+{
+  "LR": {
+    "report": {
+      "Non-Outage": {
+        "precision": 0.7123629112662014,
+        "recall": 0.7145,
+        "f1-score": 0.7134298552171743,
+        "support": 2000.0
+      },
+      "Outage": {
+        "precision": 0.7136409227683049,
+        "recall": 0.7115,
+        "f1-score": 0.7125688532799199,
+        "support": 2000.0
+      },
+      "accuracy": 0.713,
+      "macro avg": {
+        "precision": 0.7130019170172532,
+        "recall": 0.7130000000000001,
+        "f1-score": 0.7129993542485471,
+        "support": 4000.0
+      },
+      "weighted avg": {
+        "precision": 0.7130019170172531,
+        "recall": 0.713,
+        "f1-score": 0.7129993542485471,
+        "support": 4000.0
+      }
+    },
+    "roc_auc": 0.7858,
+    "pr_auc": 0.8026
+  },
+  "SVM": {
+    "report": {
+      "Non-Outage": {
+        "precision": 0.7157569515962925,
+        "recall": 0.695,
+        "f1-score": 0.7052257737189244,
+        "support": 2000.0
+      },
+      "Outage": {
+        "precision": 0.7035957240038873,
+        "recall": 0.724,
+        "f1-score": 0.7136520453425332,
+        "support": 2000.0
+      },
+      "accuracy": 0.7095,
+      "macro avg": {
+        "precision": 0.7096763378000899,
+        "recall": 0.7095,
+        "f1-score": 0.7094389095307287,
+        "support": 4000.0
+      },
+      "weighted avg": {
+        "precision": 0.7096763378000899,
+        "recall": 0.7095,
+        "f1-score": 0.7094389095307287,
+        "support": 4000.0
+      }
+    },
+    "roc_auc": 0.7865,
+    "pr_auc": 0.8006
+  },
+  "GBM": {
+    "report": {
+      "Non-Outage": {
+        "precision": 0.6771689497716895,
+        "recall": 0.7415,
+        "f1-score": 0.7078758949880668,
+        "support": 2000.0
+      },
+      "Outage": {
+        "precision": 0.7143646408839779,
+        "recall": 0.6465,
+        "f1-score": 0.6787401574803149,
+        "support": 2000.0
+      },
+      "accuracy": 0.694,
+      "macro avg": {
+        "precision": 0.6957667953278337,
+        "recall": 0.694,
+        "f1-score": 0.6933080262341909,
+        "support": 4000.0
+      },
+      "weighted avg": {
+        "precision": 0.6957667953278337,
+        "recall": 0.694,
+        "f1-score": 0.6933080262341909,
+        "support": 4000.0
+      }
+    },
+    "roc_auc": 0.7588,
+    "pr_auc": 0.7746
+  }
+}

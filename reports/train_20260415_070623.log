@@ -1,0 +1,164 @@
+2026-04-15 07:06:23,407 Device: cuda
+2026-04-15 07:06:23,408 Loading data.csv ...
+2026-04-15 07:06:23,539 Raw samples: 38069  distribution: {1: 20431, 0: 17638}
+2026-04-15 07:06:23,544 Train: 20000  Test: 10000
+2026-04-15 07:06:23,790 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-15 07:06:23,802 HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/deberta-v3-base/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/config.json "HTTP/1.1 200 OK"
+2026-04-15 07:06:23,978 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-15 07:06:23,979 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-15 07:06:23,990 HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/deberta-v3-base/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-04-15 07:06:24,166 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-15 07:06:24,325 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-15 07:06:24,677 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base "HTTP/1.1 200 OK"
+2026-04-15 07:06:24,678 Tokenizing ...
+2026-04-15 07:06:28,603 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-15 07:06:28,615 HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/deberta-v3-base/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/config.json "HTTP/1.1 200 OK"
+2026-04-15 07:06:29,081 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-04-15 07:06:29,240 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base "HTTP/1.1 200 OK"
+2026-04-15 07:06:29,411 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/commits/main "HTTP/1.1 200 OK"
+2026-04-15 07:06:29,583 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/discussions?p=0 "HTTP/1.1 200 OK"
+2026-04-15 07:06:29,775 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/commits/refs%2Fpr%2F14 "HTTP/1.1 200 OK"
+2026-04-15 07:06:29,931 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/refs%2Fpr%2F14/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-04-15 07:06:30,085 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/refs%2Fpr%2F14/model.safetensors "HTTP/1.1 302 Found"
+2026-04-15 07:07:16,262 Epoch 1 step 100/625 loss=0.6962
+2026-04-15 07:08:02,945 Epoch 1 step 200/625 loss=0.6944
+2026-04-15 07:08:49,721 Epoch 1 step 300/625 loss=0.6841
+2026-04-15 07:09:36,462 Epoch 1 step 400/625 loss=0.6703
+2026-04-15 07:10:23,244 Epoch 1 step 500/625 loss=0.6559
+2026-04-15 07:11:10,022 Epoch 1 step 600/625 loss=0.6455
+2026-04-15 07:11:47,769 Epoch 1 eval: {'epoch': 1, 'loss': 0.6422, 'f1_macro': 0.7296, 'f1_outage': 0.7025, 'accuracy': 0.7323}
+2026-04-15 07:11:49,164   -> best model saved (f1_macro=0.7296)
+2026-04-15 07:12:35,958 Epoch 2 step 100/625 loss=0.5604
+2026-04-15 07:13:22,710 Epoch 2 step 200/625 loss=0.5692
+2026-04-15 07:14:09,473 Epoch 2 step 300/625 loss=0.5669
+2026-04-15 07:14:56,297 Epoch 2 step 400/625 loss=0.5676
+2026-04-15 07:15:43,037 Epoch 2 step 500/625 loss=0.5656
+2026-04-15 07:16:29,823 Epoch 2 step 600/625 loss=0.5631
+2026-04-15 07:17:07,559 Epoch 2 eval: {'epoch': 2, 'loss': 0.5631, 'f1_macro': 0.749, 'f1_outage': 0.7299, 'accuracy': 0.7505}
+2026-04-15 07:17:08,975   -> best model saved (f1_macro=0.7490)
+2026-04-15 07:17:55,774 Epoch 3 step 100/625 loss=0.5210
+2026-04-15 07:18:42,527 Epoch 3 step 200/625 loss=0.5274
+2026-04-15 07:19:29,357 Epoch 3 step 300/625 loss=0.5281
+2026-04-15 07:20:16,149 Epoch 3 step 400/625 loss=0.5260
+2026-04-15 07:21:02,943 Epoch 3 step 500/625 loss=0.5245
+2026-04-15 07:21:49,745 Epoch 3 step 600/625 loss=0.5220
+2026-04-15 07:22:27,478 Epoch 3 eval: {'epoch': 3, 'loss': 0.5226, 'f1_macro': 0.762, 'f1_outage': 0.7457, 'accuracy': 0.7631}
+2026-04-15 07:22:28,873   -> best model saved (f1_macro=0.7620)
+2026-04-15 07:23:15,677 Epoch 4 step 100/625 loss=0.4871
+2026-04-15 07:24:02,523 Epoch 4 step 200/625 loss=0.4914
+2026-04-15 07:24:49,321 Epoch 4 step 300/625 loss=0.4927
+2026-04-15 07:25:36,065 Epoch 4 step 400/625 loss=0.4894
+2026-04-15 07:26:22,846 Epoch 4 step 500/625 loss=0.4895
+2026-04-15 07:27:09,656 Epoch 4 step 600/625 loss=0.4891
+2026-04-15 07:27:47,385 Epoch 4 eval: {'epoch': 4, 'loss': 0.49, 'f1_macro': 0.7624, 'f1_outage': 0.7593, 'accuracy': 0.7624}
+2026-04-15 07:27:48,915   -> best model saved (f1_macro=0.7624)
+2026-04-15 07:28:35,696 Epoch 5 step 100/625 loss=0.4641
+2026-04-15 07:29:22,445 Epoch 5 step 200/625 loss=0.4618
+2026-04-15 07:30:09,219 Epoch 5 step 300/625 loss=0.4545
+2026-04-15 07:30:55,950 Epoch 5 step 400/625 loss=0.4530
+2026-04-15 07:31:42,728 Epoch 5 step 500/625 loss=0.4547
+2026-04-15 07:32:29,502 Epoch 5 step 600/625 loss=0.4551
+2026-04-15 07:33:07,258 Epoch 5 eval: {'epoch': 5, 'loss': 0.4558, 'f1_macro': 0.7648, 'f1_outage': 0.7532, 'accuracy': 0.7654}
+2026-04-15 07:33:08,765   -> best model saved (f1_macro=0.7648)
+2026-04-15 07:33:55,541 Epoch 6 step 100/625 loss=0.4160
+2026-04-15 07:34:42,216 Epoch 6 step 200/625 loss=0.4222
+2026-04-15 07:35:28,901 Epoch 6 step 300/625 loss=0.4222
+2026-04-15 07:36:15,702 Epoch 6 step 400/625 loss=0.4244
+2026-04-15 07:37:02,525 Epoch 6 step 500/625 loss=0.4228
+2026-04-15 07:37:49,253 Epoch 6 step 600/625 loss=0.4234
+2026-04-15 07:38:26,963 Epoch 6 eval: {'epoch': 6, 'loss': 0.4241, 'f1_macro': 0.7627, 'f1_outage': 0.7447, 'accuracy': 0.7641}
+2026-04-15 07:38:26,965   -> no improvement (1/3)
+2026-04-15 07:39:13,728 Epoch 7 step 100/625 loss=0.3956
+2026-04-15 07:40:00,477 Epoch 7 step 200/625 loss=0.3952
+2026-04-15 07:40:47,229 Epoch 7 step 300/625 loss=0.3941
+2026-04-15 07:41:33,976 Epoch 7 step 400/625 loss=0.3955
+2026-04-15 07:42:20,682 Epoch 7 step 500/625 loss=0.3970
+2026-04-15 07:43:07,373 Epoch 7 step 600/625 loss=0.3975
+2026-04-15 07:43:45,059 Epoch 7 eval: {'epoch': 7, 'loss': 0.398, 'f1_macro': 0.7602, 'f1_outage': 0.751, 'accuracy': 0.7606}
+2026-04-15 07:43:45,062   -> no improvement (2/3)
+2026-04-15 07:44:31,818 Epoch 8 step 100/625 loss=0.3815
+2026-04-15 07:45:18,569 Epoch 8 step 200/625 loss=0.3804
+2026-04-15 07:46:05,282 Epoch 8 step 300/625 loss=0.3790
+2026-04-15 07:46:52,036 Epoch 8 step 400/625 loss=0.3814
+2026-04-15 07:47:38,798 Epoch 8 step 500/625 loss=0.3796
+2026-04-15 07:48:25,576 Epoch 8 step 600/625 loss=0.3808
+2026-04-15 07:49:03,295 Epoch 8 eval: {'epoch': 8, 'loss': 0.3807, 'f1_macro': 0.7577, 'f1_outage': 0.7451, 'accuracy': 0.7583}
+2026-04-15 07:49:03,304   -> no improvement (3/3)
+2026-04-15 07:49:03,306 Early stopping triggered.
+2026-04-15 07:49:03,306 Training complete
+2026-04-15 07:49:03,307 
+========== In-domain evaluation (data.csv) ==========
+2026-04-15 07:49:03,529 Saved: ./reports/training_curves.png
+2026-04-15 07:49:03,620 Saved: ./reports/cm_data.png
+2026-04-15 07:49:03,792 Saved: ./reports/roc_pr_data.png
+2026-04-15 07:49:03,895 Saved: ./reports/threshold_sweep_data.png  best threshold=0.36
+2026-04-15 07:49:03,902 
+--- Threshold 0.5 ---
+2026-04-15 07:49:03,907 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.7341    0.8100    0.7702      5000
+      Outage     0.7881    0.7066    0.7451      5000
+
+    accuracy                         0.7583     10000
+   macro avg     0.7611    0.7583    0.7577     10000
+weighted avg     0.7611    0.7583    0.7577     10000
+
+2026-04-15 07:49:03,908 
+--- Best threshold 0.36 ---
+2026-04-15 07:49:03,912 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.7508    0.7404    0.7455      5000
+      Outage     0.7439    0.7542    0.7490      5000
+
+    accuracy                         0.7473     10000
+   macro avg     0.7473    0.7473    0.7473     10000
+weighted avg     0.7473    0.7473    0.7473     10000
+
+2026-04-15 07:49:03,913 
+========== Cross-domain evaluation (wa_tweets.csv) ==========
+2026-04-15 07:49:03,936 WA samples: 5982  distribution: {0: 5752, 1: 230}
+2026-04-15 07:49:21,980 Saved: ./reports/cm_wa.png
+2026-04-15 07:49:22,124 Saved: ./reports/roc_pr_wa.png
+2026-04-15 07:49:22,224 Saved: ./reports/threshold_sweep_wa.png  best threshold=0.74
+2026-04-15 07:49:22,225 
+--- WA threshold 0.5 ---
+2026-04-15 07:49:22,229 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.9800    0.8854    0.9303      5752
+      Outage     0.1605    0.5478    0.2483       230
+
+    accuracy                         0.8725      5982
+   macro avg     0.5702    0.7166    0.5893      5982
+weighted avg     0.9485    0.8725    0.9041      5982
+
+2026-04-15 07:49:22,230 
+--- WA best threshold 0.74 ---
+2026-04-15 07:49:22,233 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.9737    0.9725    0.9731      5752
+      Outage     0.3333    0.3435    0.3383       230
+
+    accuracy                         0.9483      5982
+   macro avg     0.6535    0.6580    0.6557      5982
+weighted avg     0.9491    0.9483    0.9487      5982
+
+2026-04-15 07:49:22,256 
+All reports saved to ./reports/
+2026-04-15 07:49:22,258   ./reports/cm_data.png
+2026-04-15 07:49:22,259   ./reports/cm_wa.png
+2026-04-15 07:49:22,260   ./reports/roc_pr_data.png
+2026-04-15 07:49:22,261   ./reports/roc_pr_wa.png
+2026-04-15 07:49:22,262   ./reports/summary.json
+2026-04-15 07:49:22,262   ./reports/threshold_sweep_data.png
+2026-04-15 07:49:22,262   ./reports/threshold_sweep_wa.png
+2026-04-15 07:49:22,263   ./reports/train_20260415_063111.log
+2026-04-15 07:49:22,263   ./reports/train_20260415_063353.log
+2026-04-15 07:49:22,263   ./reports/train_20260415_063543.log
+2026-04-15 07:49:22,264   ./reports/train_20260415_063714.log
+2026-04-15 07:49:22,264   ./reports/train_20260415_064320.log
+2026-04-15 07:49:22,265   ./reports/train_20260415_070623.log
+2026-04-15 07:49:22,266   ./reports/training_curves.png

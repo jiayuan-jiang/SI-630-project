@@ -1,0 +1,124 @@
+2026-04-15 06:37:14,492 Device: cuda
+2026-04-15 06:37:14,492 Loading data.csv ...
+2026-04-15 06:37:14,632 Raw samples: 38069  distribution: {1: 20431, 0: 17638}
+2026-04-15 06:37:14,636 Train: 8000  Test: 4000
+2026-04-15 06:37:14,874 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-15 06:37:14,887 HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/deberta-v3-base/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/config.json "HTTP/1.1 200 OK"
+2026-04-15 06:37:15,047 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-15 06:37:15,060 HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/deberta-v3-base/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-04-15 06:37:15,221 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-04-15 06:37:15,382 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-04-15 06:37:15,742 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base "HTTP/1.1 200 OK"
+2026-04-15 06:37:15,744 Tokenizing ...
+2026-04-15 06:37:16,793 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-04-15 06:37:16,806 HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/deberta-v3-base/8ccc9b6f36199bec6961081d44eb72fb3f7353f3/config.json "HTTP/1.1 200 OK"
+2026-04-15 06:37:17,145 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-04-15 06:37:17,146 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-15 06:37:17,309 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base "HTTP/1.1 200 OK"
+2026-04-15 06:37:17,477 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/commits/main "HTTP/1.1 200 OK"
+2026-04-15 06:37:17,650 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/discussions?p=0 "HTTP/1.1 200 OK"
+2026-04-15 06:37:17,831 HTTP Request: GET https://huggingface.co/api/models/microsoft/deberta-v3-base/commits/refs%2Fpr%2F14 "HTTP/1.1 200 OK"
+2026-04-15 06:37:17,988 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/refs%2Fpr%2F14/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-04-15 06:37:18,148 HTTP Request: HEAD https://huggingface.co/microsoft/deberta-v3-base/resolve/refs%2Fpr%2F14/model.safetensors "HTTP/1.1 302 Found"
+2026-04-15 06:37:24,700 Epoch 1 step 100/500 loss=0.6960
+2026-04-15 06:37:31,495 Epoch 1 step 200/500 loss=0.6782
+2026-04-15 06:37:38,287 Epoch 1 step 300/500 loss=0.6659
+2026-04-15 06:37:45,093 Epoch 1 step 400/500 loss=0.6453
+2026-04-15 06:37:51,921 Epoch 1 step 500/500 loss=0.6355
+2026-04-15 06:37:55,951 Epoch 1 eval: {'epoch': 1, 'loss': 0.6355, 'f1_macro': 0.6936, 'f1_outage': 0.7103, 'accuracy': 0.6945}
+2026-04-15 06:37:57,295   -> best model saved (f1_macro=0.6936)
+2026-04-15 06:38:04,111 Epoch 2 step 100/500 loss=0.5560
+2026-04-15 06:38:10,917 Epoch 2 step 200/500 loss=0.5463
+2026-04-15 06:38:17,728 Epoch 2 step 300/500 loss=0.5417
+2026-04-15 06:38:24,548 Epoch 2 step 400/500 loss=0.5356
+2026-04-15 06:38:31,368 Epoch 2 step 500/500 loss=0.5298
+2026-04-15 06:38:35,402 Epoch 2 eval: {'epoch': 2, 'loss': 0.5298, 'f1_macro': 0.7291, 'f1_outage': 0.6986, 'accuracy': 0.7325}
+2026-04-15 06:38:36,866   -> best model saved (f1_macro=0.7291)
+2026-04-15 06:38:43,688 Epoch 3 step 100/500 loss=0.4341
+2026-04-15 06:38:50,518 Epoch 3 step 200/500 loss=0.4312
+2026-04-15 06:38:57,347 Epoch 3 step 300/500 loss=0.4304
+2026-04-15 06:39:04,176 Epoch 3 step 400/500 loss=0.4275
+2026-04-15 06:39:11,011 Epoch 3 step 500/500 loss=0.4214
+2026-04-15 06:39:15,052 Epoch 3 eval: {'epoch': 3, 'loss': 0.4214, 'f1_macro': 0.7372, 'f1_outage': 0.7246, 'accuracy': 0.7378}
+2026-04-15 06:39:16,364   -> best model saved (f1_macro=0.7372)
+2026-04-15 06:39:23,197 Epoch 4 step 100/500 loss=0.3320
+2026-04-15 06:39:30,044 Epoch 4 step 200/500 loss=0.3430
+2026-04-15 06:39:36,902 Epoch 4 step 300/500 loss=0.3315
+2026-04-15 06:39:43,765 Epoch 4 step 400/500 loss=0.3294
+2026-04-15 06:39:50,608 Epoch 4 step 500/500 loss=0.3269
+2026-04-15 06:39:54,666 Epoch 4 eval: {'epoch': 4, 'loss': 0.3269, 'f1_macro': 0.7325, 'f1_outage': 0.7146, 'accuracy': 0.7338}
+2026-04-15 06:39:54,668 Training complete
+2026-04-15 06:39:54,669 
+========== In-domain evaluation (data.csv) ==========
+2026-04-15 06:39:54,870 Saved: ./reports/training_curves.png
+2026-04-15 06:39:54,952 Saved: ./reports/cm_data.png
+2026-04-15 06:39:55,097 Saved: ./reports/roc_pr_data.png
+2026-04-15 06:39:55,191 Saved: ./reports/threshold_sweep_data.png  best threshold=0.19
+2026-04-15 06:39:55,192 
+--- Threshold 0.5 ---
+2026-04-15 06:39:55,196 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.7060    0.8010    0.7505      2000
+      Outage     0.7701    0.6665    0.7146      2000
+
+    accuracy                         0.7338      4000
+   macro avg     0.7381    0.7338    0.7325      4000
+weighted avg     0.7381    0.7338    0.7325      4000
+
+2026-04-15 06:39:55,196 
+--- Best threshold 0.19 ---
+2026-04-15 06:39:55,200 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.7531    0.6435    0.6940      2000
+      Outage     0.6888    0.7890    0.7355      2000
+
+    accuracy                         0.7163      4000
+   macro avg     0.7209    0.7163    0.7147      4000
+weighted avg     0.7209    0.7163    0.7147      4000
+
+2026-04-15 06:39:55,207 
+========== Cross-domain evaluation (wa_tweets.csv) ==========
+2026-04-15 06:39:55,228 WA samples: 5982  distribution: {0: 5752, 1: 230}
+2026-04-15 06:40:02,098 Saved: ./reports/cm_wa.png
+2026-04-15 06:40:02,244 Saved: ./reports/roc_pr_wa.png
+2026-04-15 06:40:02,341 Saved: ./reports/threshold_sweep_wa.png  best threshold=0.94
+2026-04-15 06:40:02,341 
+--- WA threshold 0.5 ---
+2026-04-15 06:40:02,345 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.9726    0.7836    0.8679      5752
+      Outage     0.0764    0.4478    0.1305       230
+
+    accuracy                         0.7706      5982
+   macro avg     0.5245    0.6157    0.4992      5982
+weighted avg     0.9381    0.7706    0.8395      5982
+
+2026-04-15 06:40:02,346 
+--- WA best threshold 0.94 ---
+2026-04-15 06:40:02,350 
+              precision    recall  f1-score   support
+
+  Non-Outage     0.9666    0.9758    0.9712      5752
+      Outage     0.2057    0.1565    0.1778       230
+
+    accuracy                         0.9443      5982
+   macro avg     0.5862    0.5662    0.5745      5982
+weighted avg     0.9373    0.9443    0.9407      5982
+
+2026-04-15 06:40:02,367 
+All reports saved to ./reports/
+2026-04-15 06:40:02,369   ./reports/cm_data.png
+2026-04-15 06:40:02,370   ./reports/cm_wa.png
+2026-04-15 06:40:02,371   ./reports/roc_pr_data.png
+2026-04-15 06:40:02,371   ./reports/roc_pr_wa.png
+2026-04-15 06:40:02,372   ./reports/summary.json
+2026-04-15 06:40:02,373   ./reports/threshold_sweep_data.png
+2026-04-15 06:40:02,373   ./reports/threshold_sweep_wa.png
+2026-04-15 06:40:02,374   ./reports/train_20260415_063111.log
+2026-04-15 06:40:02,375   ./reports/train_20260415_063353.log
+2026-04-15 06:40:02,375   ./reports/train_20260415_063543.log
+2026-04-15 06:40:02,376   ./reports/train_20260415_063714.log
+2026-04-15 06:40:02,376   ./reports/training_curves.png
